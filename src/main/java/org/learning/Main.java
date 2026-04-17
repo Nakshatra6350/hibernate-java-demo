@@ -1,17 +1,44 @@
 package org.learning;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+import org.hibernate.*;
+import org.hibernate.cfg.Configuration;
+
 public class Main {
     public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
-        }
+        Alien a1 = new Alien();
+        a1.setAid(103);
+        a1.setTech("Salesforce");
+        a1.setAname("Harsh");
+
+        Configuration config = new Configuration();
+        config.addAnnotatedClass(Alien.class);
+        config.configure("hibernate.cfg.xml");
+
+        SessionFactory factory = config.buildSessionFactory();
+        Session session = factory.openSession();
+
+        Transaction transaction = session.beginTransaction();
+
+//        session.persist(a1);
+
+
+//        Alien a1 = session.find(Alien.class, 102);
+//        Alien a2 = session.byId(Alien.class).load(102);
+//        System.out.println(a1);
+//        System.out.println(a2);
+
+
+//        session.merge(a1);
+
+        Alien tobeDeleted = session.find(Alien.class, 102);
+        session.remove(tobeDeleted);
+
+
+        transaction.commit();
+
+        session.close();
+        factory.close();
+
     }
 }
